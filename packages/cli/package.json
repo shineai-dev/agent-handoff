@@ -1,0 +1,26 @@
+{
+  "name": "@agent-handoff/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "agent-handoff": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agent-handoff/adapters": "workspace:*",
+    "@agent-handoff/core": "workspace:*",
+    "@agent-handoff/server": "workspace:*",
+    "commander": "^13.1.0"
+  }
+}

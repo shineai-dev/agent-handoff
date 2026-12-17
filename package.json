@@ -1,0 +1,19 @@
+{
+  "name": "agent-handoff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "check:bundle": "node scripts/check-bundle-size.mjs",
+    "check:adapters": "node scripts/check-adapters.mjs",
+    "check:docs": "node scripts/check-docs.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

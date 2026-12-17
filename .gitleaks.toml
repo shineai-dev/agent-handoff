@@ -1,0 +1,23 @@
+title = "agent-handoff gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-home-path"
+description = "Hardcoded local user home directory path"
+regex = '''(?i)(?:[a-z]:[\\/]+|/)Users[\\/]+[a-z0-9._-]+'''
+tags = ["privacy", "path"]
+
+  [[rules.allowlists]]
+  description = "Allow safe placeholder usernames in tests and docs"
+  regexes = [
+    '''(?i)(?:[a-z]:[\\/]+|/)Users[\\/]+(?:alice|bob|dev|user|test|runner|example|your-user|username|me|work|ci|agent)$''',
+  ]
+
+[allowlist]
+description = "Ignore lockfile and static doc assets"
+paths = [
+  '''^pnpm-lock\.yaml$''',
+  '''^docs/assets/''',
+]
